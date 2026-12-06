@@ -15,8 +15,11 @@ def main() -> None:
         raise ValueError(f"entry must be 1-180 characters, got {len(LINE)}")
     if not LINE.strip():
         raise ValueError("entry must not be only whitespace")
+    if LINE != LINE.rstrip():
+        raise ValueError("entry must not have trailing whitespace")
+    text = LINE.rstrip("\n") + "\n"
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(LINE + "\n")
+        handle.write(text)
 
 
 if __name__ == "__main__":
